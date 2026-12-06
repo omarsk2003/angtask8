@@ -1,0 +1,28 @@
+<h1>Electronics Products</h1>
+
+<p>Total Products: {{ products.length }}</p>
+
+@for (product of products; track product.id) {
+
+  <div>
+    <img [src]="product.thumbnail" width="150">
+
+    <h3>{{ product.title }}</h3>
+
+    <p>{{ product.description }}</p>
+
+    <p>Category: {{ product.category }}</p>
+
+    <p>Price: ${{ product.price }}</p>
+    <p>Rating: {{ product.discountPercentage }}</p>
+
+    <button [routerLink]="['/product', product.id]">
+  View Details
+</button>
+<button (click)="addToCart(product)">
+  Add To Cart
+</button>
+  </div>
+
+  <hr>
+}

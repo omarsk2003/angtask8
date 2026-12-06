@@ -1,10 +1,25 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-
-const routes: Routes = [];
+import { Category } from './category/category';
+import {Products} from './products/products';
+import { Productdetail } from './productdetail/productdetail';
+import {Shoppingcart} from './shoppingcart/shoppingcart';
+import {Specialoffer} from './specialoffer/specialoffer';
+import { App } from './app';
+import { Orderconfirmation } from './orderconfirmation/orderconfirmation';
+const routes: Routes = [
+  { path: 'category', component: Category },
+  { path: 'product', component: Products },
+  { path: 'product/:id', component: Productdetail },
+  { path: 'shoppingcart', component: Shoppingcart },
+  { path: 'specialoffers', component: Specialoffer },
+  {path: '', component: App},
+  { path: 'orderconfirmation', component: Orderconfirmation }
+];
 
 @NgModule({
   imports: [RouterModule.forRoot(routes)],
   exports: [RouterModule]
+
 })
 export class AppRoutingModule { }

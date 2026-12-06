@@ -1,0 +1,28 @@
+<h1>Special Offers</h1>
+
+@for (product of products; track product.id) {
+
+  <div class="product-card">
+
+    <img [src]="product.thumbnail" width="150">
+
+    <h3>{{ product.title }}</h3>
+
+    <p>Original Price: ${{ product.price }}</p>
+
+    <p>
+      Discounted Price:
+      ${{ getDiscountedPrice(product)}}
+    </p>
+
+    <p>Discount: {{ product.discountPercentage }}%</p>
+
+    <button [routerLink]="['/product', product.id]">
+      View Details
+    </button>
+
+  </div>
+
+  <hr>
+
+}

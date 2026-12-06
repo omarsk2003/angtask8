@@ -1,0 +1,47 @@
+<h1>Product Categories</h1>
+
+<div class="categories">
+
+  @for (category of categories; track category) {
+
+    <button
+      (click)="getProducts(category)"
+      [class.active]="selectedCategory === category">
+
+      {{ category }}
+
+    </button>
+
+  }
+
+</div>
+
+<h2>{{ selectedCategory }}</h2>
+
+<div class="products">
+
+  @for (product of products; track product.id) {
+
+    <div class="product-card">
+
+      <img [src]="product.thumbnail">
+
+      <h3>{{ product.title }}</h3>
+
+      <p>Brand: {{ product.brand }}</p>
+
+      <p>Price: ${{ product.price }}</p>
+
+      <p>Rating: {{ product.rating }}</p>
+
+      <p>Discount: {{ product.discountPercentage }}%</p>
+
+    </div>
+
+  } @empty {
+
+    <p>Select a category to view products.</p>
+
+  }
+
+</div>

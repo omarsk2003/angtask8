@@ -1,0 +1,27 @@
+@if (order) {
+
+  <h1>Order Submitted Successfully!</h1>
+
+  <p>Order ID: {{ order.id }}</p>
+
+  <p>Customer Name: {{ order.customerName }}</p>
+
+  <p>Delivery Address: {{ order.address }}</p>
+
+  <h2>Ordered Products</h2>
+
+  @for (product of order.products; track product.id) {
+
+    <div>
+      <h3>{{ product.title }}</h3>
+
+      <p>Quantity: {{ product.quantity }}</p>
+    </div>
+
+    <hr>
+
+  }
+
+  <h2>Total Amount: ${{ order.totalPrice }}</h2>
+
+}

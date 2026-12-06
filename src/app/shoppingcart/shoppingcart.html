@@ -1,0 +1,114 @@
+<h1>Shopping Cart</h1>
+
+<table border="1">
+
+  <thead>
+    <tr>
+      <th>Product</th>
+      <th>Price</th>
+      <th>Quantity</th>
+      <th>Subtotal</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+
+  <tbody>
+
+    @for (item of cart; track item.product.id) {
+
+      <tr>
+
+        <td>
+          <img [src]="item.product.thumbnail" width="80">
+          {{ item.product.title }}
+        </td>
+
+        <td>
+          ${{ getPrice(item.product) }}
+        </td>
+
+        <td>
+
+          <button
+            (click)="decreaseQuantity(item.product.id)">
+            -
+          </button>
+
+          {{ item.quantity }}
+
+          <button
+            (click)="increaseQuantity(item.product.id)">
+            +
+          </button>
+
+        </td>
+
+        <td>
+          ${{ (getPrice(item.product) * item.quantity) }}
+        </td>
+
+      
+      </tr>
+
+    } @empty {
+
+      <tr>
+        <td colspan="5">Your cart is empty</td>
+      </tr>
+
+    }
+
+  </tbody>
+
+</table>
+
+<h2>Grand Total: ${{ getTotal() }}</h2>
+
+<button routerLink="/product">
+  Continue Shopping
+</button>
+
+<h2>Checkout</h2>
+
+<form (ngSubmit)="placeOrder()" #checkoutForm="ngForm">
+
+  <label>Customer Name</label>
+  <input type="text"
+         name="customerName"
+         [(ngModel)]="customerName"
+         required>
+
+  <br><br>
+
+  <label>Email</label>
+  <input type="email"
+         name="email"
+         [(ngModel)]="email"
+         required>
+
+  <br><br>
+
+  <label>Phone Number</label>
+  <input type="tel"
+         name="phone"
+         [(ngModel)]="phone"
+         required>
+
+  <br><br>
+
+  <label>Delivery Address</label>
+  <textarea name="address"
+            [(ngModel)]="address"
+            required>
+  </textarea>
+
+  <br><br>
+
+  <h3>Total Price: ${{ getTotal()}}</h3>
+
+  <button type="submit"
+          [disabled]="checkoutForm.invalid || cart.length === 0">
+    Confirm Order
+  </button>
+
+</form>
