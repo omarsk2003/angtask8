@@ -61,4 +61,15 @@ placeOrder(order: any) {
     order
   );
 }
+updateProduct(id: number, product: IProduct) {
+  return this.http.put<IProduct>(
+    `${this.apiUrl}/${id}`,
+    product
+  );
+}
+deleteProduct(id: number) {
+  return this.http.delete<IProduct>(
+    `${this.apiUrl}/${id}`
+  );
+}
 }

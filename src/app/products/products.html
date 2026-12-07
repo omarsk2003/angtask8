@@ -22,6 +22,9 @@
 <button (click)="addToCart(product)">
   Add To Cart
 </button>
+<button [routerLink]="['/updateproduct', product.id]">
+  Edit Product
+</button>
   </div>
 
   <hr>

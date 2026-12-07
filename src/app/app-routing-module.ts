@@ -7,6 +7,8 @@ import {Shoppingcart} from './shoppingcart/shoppingcart';
 import {Specialoffer} from './specialoffer/specialoffer';
 import { App } from './app';
 import { Orderconfirmation } from './orderconfirmation/orderconfirmation';
+import { Updateproduct } from './updateproduct/updateproduct';
+import { Productmanagement } from './productmanagement/productmanagement';
 const routes: Routes = [
   { path: 'category', component: Category },
   { path: 'product', component: Products },
@@ -14,7 +16,9 @@ const routes: Routes = [
   { path: 'shoppingcart', component: Shoppingcart },
   { path: 'specialoffers', component: Specialoffer },
   {path: '', component: App},
-  { path: 'orderconfirmation', component: Orderconfirmation }
+  { path: 'orderconfirmation', component: Orderconfirmation },
+  { path: 'updateproduct/:id', component: Updateproduct },
+  { path: 'productmanagement', component: Productmanagement }
 ];
 
 @NgModule({

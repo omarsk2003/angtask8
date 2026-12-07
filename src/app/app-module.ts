@@ -11,6 +11,8 @@ import { Shoppingcart } from './shoppingcart/shoppingcart';
 import { Navbar } from './navbar/navbar';
 import { FormsModule } from '@angular/forms';
 import { Orderconfirmation } from './orderconfirmation/orderconfirmation';
+import { Productmanagement } from './productmanagement/productmanagement';
+import { Updateproduct } from './updateproduct/updateproduct';
 @NgModule({
   declarations: [
     App,
@@ -21,6 +23,8 @@ import { Orderconfirmation } from './orderconfirmation/orderconfirmation';
     Shoppingcart,
     Navbar,
     Orderconfirmation,
+    Productmanagement,
+    Updateproduct,
   ],
   imports: [BrowserModule, AppRoutingModule, FormsModule],
   providers: [provideBrowserGlobalErrorListeners(), provideClientHydration(), provideHttpClient()],
